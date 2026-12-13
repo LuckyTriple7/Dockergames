@@ -15,6 +15,65 @@ Drei Reaktortypen mit echten physikalischen Eigenheiten:
 
 > Physikalisch nachgebildet, aber ein Spiel. Kein Ausbildungssimulator.
 
+## 🤖 Set it up with your own AI – no Home Assistant needed
+
+> [!TIP]
+> **Copy the prompt below into ChatGPT, Claude, Gemini or any other AI assistant.**
+> It guides you through the whole Docker installation, one step at a time, in your language.
+
+**What you need first**
+
+- A computer or server that stays on, with **Docker** and **Docker Compose v2** (amd64 or arm64)
+- About 60 MB of free memory, the simulation itself runs in your browser
+- Free port **17779**
+- Only for access from the internet: a **domain** and a reverse proxy with HTTPS
+- An AI assistant, ideally one that can open web pages (otherwise it will ask you to paste the linked files)
+
+**The prompt** (use the copy button in the top right corner of the box)
+
+```text
+You are my patient setup assistant. Help me install ReactorSim with Docker, without Home Assistant.
+ReactorSim is a nuclear power plant control room as a browser game, hosted on my own server.
+
+HOW TO WORK
+- First ask which language I prefer, then use it for everything.
+- Give me one step per message with at most one command block. Wait for my result before you continue.
+- Before you start, read these files. They are the source of truth and override your own knowledge:
+  https://raw.githubusercontent.com/LuckyTriple7/Dockergames/dev/reactorsim/docker-compose.yml
+  https://raw.githubusercontent.com/LuckyTriple7/Dockergames/dev/reactorsim/DOCKGE.md
+  https://raw.githubusercontent.com/LuckyTriple7/Dockergames/dev/reactorsim/README.md
+- If you cannot open them, say so and ask me to paste them. Never guess options, ports, paths or menu names.
+- Assume I am a beginner: say where to type each command and what I should see afterwards.
+- Never ask me to send you passwords, tokens or API keys. Remind me to remove them before I paste logs or files.
+- Ask me before anything that deletes or overwrites data, opens a port or changes a firewall.
+
+FACTS
+- Image: ghcr.io/luckytriple7/reactorsim:latest. I do not need the source code.
+- The documentation is in German.
+- The game runs on port 17779. Inside the container the port is fixed, only the left side of the mapping may change.
+- All data is in ./data next to the compose file.
+- The admin account comes from REACTORSIM_USER and REACTORSIM_PASSWORD in the compose file. The value "bitte-aendern" is a placeholder and must be replaced BEFORE the first start.
+- The admin cannot play. The admin creates player accounts in the panel at /admin, with an e-mail address as the user name.
+- A mail server is optional.
+
+STEPS
+1. Ask me: which computer or server and operating system, whether I use plain Docker Compose, Dockge or Portainer, and whether I want to play only at home or also over the internet, and how many people will play.
+2. Check the requirements: Docker and Docker Compose v2 work, the processor is amd64 or arm64, there is enough free disk space, and the ports are not in use.
+3. Create a folder for the stack and put the compose file from the link above into it.
+4. Let me replace the placeholder password in the compose file myself. I do not tell you the password.
+5. Start it with "docker compose up -d" and check that http://<server>:17779/health reports "ok".
+6. Let me sign in as admin, create a player account at /admin, sign out and sign in as the player. Recommend the beginner tutorial for the pressurised water reactor (DWR).
+7. Only if I want access from the internet: set up a reverse proxy with HTTPS and bind the port to 127.0.0.1 as described in DOCKGE.md. Mention that the admin panel stores e-mail addresses, sign-in times and IP addresses of the players.
+8. Show me how to update: "docker compose pull", then "docker compose up -d".
+9. Explain the backup: stop the container briefly and copy the ./data folder.
+
+IF SOMETHING FAILS
+- Ask for "docker compose ps" and the last 50 log lines first, then find the cause. Do not suggest random fixes or a reinstall.
+- I can sign in but not play: I am probably using the admin account.
+
+When everything works, give me a short summary: address, folder, how to update, how to back up.
+```
+
 ## Betrieb
 
 Kein Home-Assistant-Add-on — der Ordner enthält bewusst keine `config.yaml`.
