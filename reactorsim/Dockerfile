@@ -1,5 +1,8 @@
 FROM python:3.14-alpine
 
+# Sicherheits-Updates fürs Basis-Image (Trivy-Scan: brotli-libs u. a.)
+RUN apk upgrade --no-cache
+
 LABEL org.opencontainers.image.title="ReactorSim"
 LABEL org.opencontainers.image.description="Nuclear power plant control room simulation in the browser"
 LABEL org.opencontainers.image.source="https://github.com/LuckyTriple7/Dockergames"
@@ -14,7 +17,10 @@ RUN apk add --no-cache curl nodejs
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip danach wieder entfernen: Es bringt eigene Kopien von certifi und setuptools
+# (pip/_vendor) mit, die Trivy als verwundbar meldet. Zur Laufzeit wird nichts nachinstalliert.
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip uninstall -y pip
 
 # Root-Dateien einzeln, damit dev_run.py und dev_data/ nicht ins Image wandern.
 COPY app.py .

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.36
+
+- 🔒 **Image neu gebaut mit Sicherheits-Updates.** Die Pakete des Basis-Images
+  werden beim Bauen aktualisiert (`apk upgrade`, u. a. brotli-libs CVE-2026-111497),
+  und pip wird nach der Installation entfernt: Es brachte eine veraltete certifi-Kopie
+  mit (CVE-2026-144304). Beides kritisch laut Trivy-Scan.
+
 ## 0.6.35
 
 - 🔒 **E-Mail-Prüfung ohne quadratisches Backtracking** (CodeQL
