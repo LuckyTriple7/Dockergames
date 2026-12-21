@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.6.36
+
+- 🔒 **Image neu gebaut mit Sicherheits-Updates.** Die Pakete des Basis-Images
+  werden beim Bauen aktualisiert (`apk upgrade`, u. a. brotli-libs CVE-2026-111497),
+  und pip wird nach der Installation entfernt: Es brachte eine veraltete certifi-Kopie
+  mit (CVE-2026-144304). Beides kritisch laut Trivy-Scan.
+
+## 0.6.35
+
+- 🔒 **E-Mail-Prüfung ohne quadratisches Backtracking** (CodeQL
+  `py/polynomial-redos`, `users.py`). `_EMAIL_RE` prüfte den Domainteil als
+  `[^@\s]+\.[^@\s]+` -- der Punkt passte in beide Klassen, und bei einer
+  Domain ohne Treffer probierte die Engine jede Stelle als Trennpunkt
+  durch. Mit 20.000 Punkten brauchte eine einzige Prüfung knapp drei
+  Sekunden. Die 254-Zeichen-Grenze davor hielt das im Betrieb klein, aber
+  sie stand nur zufällig vor dem Regex.
+
+  Der Domainteil besteht jetzt aus punktfreien Segmenten, getrennt durch
+  genau einen Punkt: für jede Adresse gibt es nur noch eine Zerlegung.
+  Nebenbei fällt `a@b..c` durch, das vorher als gültig galt. Der Test für
+  abgewiesene Adressen prüft dazu `a@b.`, `a@.b` und `a@b..c`.
+
+## 0.6.34
+
+- 🔊 **Die Explosion hat jetzt ihren eigenen Klang**
+  (`reactor-explosion.mp3`). Bisher spielte sie denselben Clip wie die
+  Kernzerstörung (`game_over.mp3`) -- im Tschernobyl-Szenario hörte man
+  also zweimal dasselbe: erst beim Brennstoffversagen, dann noch einmal,
+  wenn der obere Schild abhebt. Die Weiche dafür war seit dem Einbau von
+  `endSounds.js` vorbereitet, es wurde nur `EXPLOSION_CLIP` in
+  `annunciator.js` umgesetzt. Gilt ebenso für die Wasserstoffexplosion
+  im SWR.
+
+  Der Test prüft jetzt außerdem, dass der Clip nicht `game_over.mp3` ist
+  und die Datei in `static/audio/` wirklich liegt -- ein Tippfehler im
+  Namen hätte die Explosion sonst stumm gemacht, ohne dass etwas auffällt.
+
 ## 0.6.33
 
 - 🐛 **0.6.32 hat dem Spieler den Leitstand nackt hingestellt.** Um dem
